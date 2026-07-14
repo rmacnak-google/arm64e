@@ -5,8 +5,26 @@ on:
     branches: [ main ]
 
 jobs:
-  macos:
-    runs-on: macos-latest
+  macos-14:
+    runs-on: macos-14
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build
+        run: gcc -target arm64e-apple-macos -o hello hello.c
+      - name: Test
+        run: ./hello
+  macos-15:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build
+        run: gcc -target arm64e-apple-macos -o hello hello.c
+      - name: Test
+        run: ./hello
+  macos-26:
+    runs-on: macos-26
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
